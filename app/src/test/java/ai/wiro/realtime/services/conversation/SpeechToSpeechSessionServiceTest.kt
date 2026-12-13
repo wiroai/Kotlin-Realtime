@@ -848,7 +848,7 @@ class SpeechToSpeechSessionServiceTest {
         val service = dependencies.createService(
             this,
             parameterOverrides = mapOf(
-                "transcription_model" to "whisper-1",
+                "transcription_model" to "gpt-realtime-whisper",
                 "turn_detection_threshold" to "0.6",
                 "voice" to "cedar",
             ),
@@ -857,7 +857,7 @@ class SpeechToSpeechSessionServiceTest {
         service.start()
 
         assertEquals(
-            "whisper-1",
+            "gpt-realtime-whisper",
             stringParam(dependencies, "transcription_model"),
         )
         assertEquals(

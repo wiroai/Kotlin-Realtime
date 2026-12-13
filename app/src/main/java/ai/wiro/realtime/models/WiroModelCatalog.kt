@@ -1,7 +1,8 @@
 package ai.wiro.realtime.models
 
 /**
- * Model parameter table from Wiro MCP `get_model_schema` on 2026-08-31.
+ * Model parameter table from Wiro MCP `get_model_schema`: the
+ * conversation model on 2026-12-13, the others on 2026-08-31.
  *
  * Field ids and options match the live schemas. Catalog defaults that
  * the schema omits are the values that keep the local PCM pipeline
@@ -14,10 +15,10 @@ package ai.wiro.realtime.models
  * the schema and stay out of the first pass until cloning is added.
  */
 object WiroModelCatalog {
-    val gptRealtimeMini = ModelDefinition(
+    val gptRealtime21Mini = ModelDefinition(
         owner = "openai",
-        slug = "gpt-realtime-mini",
-        displayName = "GPT Realtime Mini",
+        slug = "gpt-realtime-2-1-mini",
+        displayName = "GPT Realtime 2.1 Mini",
         direction = RealtimeDirection.SpeechToSpeech,
         fields = listOf(
             ModelFieldDefinition(
@@ -53,17 +54,27 @@ object WiroModelCatalog {
                 includeInFirstPass = true,
             ),
             ModelFieldDefinition(
+                id = "reasoning",
+                label = "Reasoning effort",
+                kind = ModelFieldKind.Select,
+                isRequired = false,
+                includeInFirstPass = true,
+                options = options("none", "low", "medium", "high"),
+                defaultValue = "low",
+            ),
+            // Only the transcribers the model offers with no shutdown
+            // date.
+            ModelFieldDefinition(
                 id = "transcription_model",
                 label = "Transcription model",
                 kind = ModelFieldKind.Select,
                 isRequired = false,
                 includeInFirstPass = true,
                 options = options(
-                    "gpt-4o-mini-transcribe",
-                    "gpt-4o-transcribe",
-                    "whisper-1",
+                    "gpt-live-transcribe",
+                    "gpt-realtime-whisper",
                 ),
-                defaultValue = "gpt-4o-mini-transcribe",
+                defaultValue = "gpt-live-transcribe",
             ),
             ModelFieldDefinition(
                 id = "input_audio_format",
@@ -272,7 +283,7 @@ object WiroModelCatalog {
     )
 
     val all: List<ModelDefinition> = listOf(
-        gptRealtimeMini,
+        gptRealtime21Mini,
         voxtralMiniRealtime,
         mossTtsRealtime,
         voxcpm2,

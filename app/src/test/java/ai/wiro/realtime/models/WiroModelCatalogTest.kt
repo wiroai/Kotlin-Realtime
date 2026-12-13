@@ -5,15 +5,16 @@ import org.junit.Test
 
 class WiroModelCatalogTest {
     @Test
-    fun catalogFieldIdsMatchThe20260831McpSchemas() {
+    fun catalogFieldIdsMatchTheMcpSchemas() {
         assertEquals(
-            "openai/gpt-realtime-mini",
-            WiroModelCatalog.gptRealtimeMini.modelSlug,
+            "openai/gpt-realtime-2-1-mini",
+            WiroModelCatalog.gptRealtime21Mini.modelSlug,
         )
         assertEquals(
             listOf(
                 "voice",
                 "system_instructions",
+                "reasoning",
                 "transcription_model",
                 "input_audio_format",
                 "output_audio_format",
@@ -22,7 +23,7 @@ class WiroModelCatalogTest {
                 "turn_detection_threshold",
                 "turn_detection_silence_ms",
             ),
-            WiroModelCatalog.gptRealtimeMini.firstPassFields.map { it.id },
+            WiroModelCatalog.gptRealtime21Mini.firstPassFields.map { it.id },
         )
 
         val voxtralFields =
@@ -48,7 +49,7 @@ class WiroModelCatalogTest {
     }
 
     @Test
-    fun gptRealtimeMiniVoicesMatchTheLiveSelectOptions() {
+    fun gptRealtime21MiniVoicesMatchTheLiveSelectOptions() {
         assertEquals(
             listOf(
                 "marin",
@@ -65,10 +66,21 @@ class WiroModelCatalogTest {
                 "shimmer",
                 "verse",
             ),
-            WiroModelCatalog.gptRealtimeMini.fields
+            WiroModelCatalog.gptRealtime21Mini.fields
                 .first { it.id == "voice" }
                 .options
                 .map { it.value },
+        )
+    }
+
+    @Test
+    fun transcriptionDefaultsToTheModelsOwnDefault() {
+        val field = WiroModelCatalog.gptRealtime21Mini.fields
+            .first { it.id == "transcription_model" }
+        assertEquals("gpt-live-transcribe", field.defaultValue)
+        assertEquals(
+            listOf("gpt-live-transcribe", "gpt-realtime-whisper"),
+            field.options.map { it.value },
         )
     }
 }

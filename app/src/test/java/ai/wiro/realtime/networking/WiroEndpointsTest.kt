@@ -12,8 +12,8 @@ class WiroEndpointsTest {
             WiroEndpoints.SOCKET_URL,
         )
         assertEquals(
-            "/Run/openai/gpt-realtime-mini",
-            WiroEndpoints.runPath("openai", "gpt-realtime-mini"),
+            "/Run/openai/gpt-realtime-2-1-mini",
+            WiroEndpoints.runPath("openai", "gpt-realtime-2-1-mini"),
         )
         assertEquals("/Task/Cancel", WiroEndpoints.TASK_CANCEL)
         assertEquals("/Task/Kill", WiroEndpoints.TASK_KILL)

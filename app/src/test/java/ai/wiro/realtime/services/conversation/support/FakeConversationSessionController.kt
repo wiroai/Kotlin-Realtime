@@ -46,7 +46,7 @@ class FakeConversationSessionController : ConversationSessionController {
     val changeVoiceCalls: MutableList<String> = mutableListOf()
     val setParameterCalls: MutableList<Pair<String, String>> = mutableListOf()
 
-    override val model: ModelDefinition = WiroModelCatalog.gptRealtimeMini
+    override val model: ModelDefinition = WiroModelCatalog.gptRealtime21Mini
     override var parameters: ModelParameterValues =
         ConversationConfig.parameterValues()
     override val sessionGuard = RealtimeSessionGuard()

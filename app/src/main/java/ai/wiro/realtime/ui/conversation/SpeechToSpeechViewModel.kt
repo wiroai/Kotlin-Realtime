@@ -60,7 +60,7 @@ class SpeechToSpeechViewModel(
         get() = _uiState.value.voice
 
     val voiceOptions: List<String>
-        get() = WiroModelCatalog.gptRealtimeMini.fields
+        get() = WiroModelCatalog.gptRealtime21Mini.fields
             .first { it.id == ConversationFields.VOICE_ID }
             .options
             .map { it.value }
