@@ -28,14 +28,14 @@ class WiroApiClientTest {
         val cancellation = WiroRequestCancellation()
 
         val result = client.runModel(
-            model = WiroModelCatalog.gptRealtimeMini,
+            model = WiroModelCatalog.gptRealtime21Mini,
             parameters = mapOf("voice" to "alloy"),
             cancellation = cancellation,
         )
 
         assertEquals("2221", result.taskId)
         assertEquals("task-token", result.taskToken)
-        assertEquals("/Run/openai/gpt-realtime-mini", httpClient.path)
+        assertEquals("/Run/openai/gpt-realtime-2-1-mini", httpClient.path)
         assertEquals("alloy", httpClient.body?.get("voice"))
         assertTrue(httpClient.cancellation === cancellation)
         assertEquals(
@@ -60,7 +60,7 @@ class WiroApiClientTest {
         )
         val error = runCatching {
             client.runModel(
-                model = WiroModelCatalog.gptRealtimeMini,
+                model = WiroModelCatalog.gptRealtime21Mini,
                 parameters = emptyMap(),
                 cancellation = null,
             )
@@ -98,7 +98,7 @@ class WiroApiClientTest {
 
         val failure = runCatching {
             client.runModel(
-                model = WiroModelCatalog.gptRealtimeMini,
+                model = WiroModelCatalog.gptRealtime21Mini,
                 parameters = emptyMap(),
                 cancellation = null,
             )
@@ -126,7 +126,7 @@ class WiroApiClientTest {
         )
         val error = runCatching {
             client.runModel(
-                model = WiroModelCatalog.gptRealtimeMini,
+                model = WiroModelCatalog.gptRealtime21Mini,
                 parameters = emptyMap(),
                 cancellation = null,
             )

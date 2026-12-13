@@ -17,7 +17,7 @@ class RealtimeTaskLauncherTest {
         val apiClient = FakeWiroApiClient()
         val launcher = RealtimeTaskLauncher(apiClient)
         val runResult = launcher.launch(
-            model = WiroModelCatalog.gptRealtimeMini,
+            model = WiroModelCatalog.gptRealtime21Mini,
             parameters = mapOf("sampleRate" to 24000),
             isStillWanted = { true },
         )
@@ -25,7 +25,7 @@ class RealtimeTaskLauncherTest {
         assertEquals(1, apiClient.runCalls)
         assertEquals(24000, apiClient.lastParameters?.get("sampleRate"))
         assertEquals(
-            WiroModelCatalog.gptRealtimeMini.modelSlug,
+            WiroModelCatalog.gptRealtime21Mini.modelSlug,
             apiClient.lastModel?.modelSlug,
         )
     }
@@ -35,7 +35,7 @@ class RealtimeTaskLauncherTest {
         val apiClient = FakeWiroApiClient()
         val launcher = RealtimeTaskLauncher(apiClient)
         val runResult = launcher.launch(
-            model = WiroModelCatalog.gptRealtimeMini,
+            model = WiroModelCatalog.gptRealtime21Mini,
             parameters = emptyMap(),
             isStillWanted = { false },
         )
@@ -48,7 +48,7 @@ class RealtimeTaskLauncherTest {
         val apiClient = FakeWiroApiClient()
         val launcher = RealtimeTaskLauncher(apiClient)
         launcher.launch(
-            model = WiroModelCatalog.gptRealtimeMini,
+            model = WiroModelCatalog.gptRealtime21Mini,
             parameters = emptyMap(),
             isStillWanted = { false },
         )
@@ -61,7 +61,7 @@ class RealtimeTaskLauncherTest {
         val apiClient = FakeWiroApiClient()
         val launcher = RealtimeTaskLauncher(apiClient)
         launcher.launch(
-            model = WiroModelCatalog.gptRealtimeMini,
+            model = WiroModelCatalog.gptRealtime21Mini,
             parameters = emptyMap(),
             isStillWanted = { true },
         )
@@ -75,7 +75,7 @@ class RealtimeTaskLauncherTest {
         val apiClient = FakeWiroApiClient()
         val launcher = RealtimeTaskLauncher(apiClient)
         launcher.launch(
-            model = WiroModelCatalog.gptRealtimeMini,
+            model = WiroModelCatalog.gptRealtime21Mini,
             parameters = emptyMap(),
             isStillWanted = { true },
         )
@@ -91,7 +91,7 @@ class RealtimeTaskLauncherTest {
         val launcher = RealtimeTaskLauncher(apiClient)
         val pending = async {
             launcher.launch(
-                model = WiroModelCatalog.gptRealtimeMini,
+                model = WiroModelCatalog.gptRealtime21Mini,
                 parameters = emptyMap(),
                 isStillWanted = { true },
             )
@@ -108,7 +108,7 @@ class RealtimeTaskLauncherTest {
         val apiClient = FakeWiroApiClient()
         val launcher = RealtimeTaskLauncher(apiClient)
         launcher.launch(
-            model = WiroModelCatalog.gptRealtimeMini,
+            model = WiroModelCatalog.gptRealtime21Mini,
             parameters = emptyMap(),
             isStillWanted = { true },
         )

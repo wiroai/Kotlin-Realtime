@@ -27,7 +27,7 @@ class ModelParameterValuesTest {
     @Test
     fun usesNoiseResistantConversationDefaults() {
         val parameters = ModelParameterValues(
-            fields = WiroModelCatalog.gptRealtimeMini.firstPassFields,
+            fields = WiroModelCatalog.gptRealtime21Mini.firstPassFields,
         )
         val snapshot = parameters.requestSnapshot()
 
@@ -48,7 +48,7 @@ class ModelParameterValuesTest {
     @Test
     fun overridesReplaceCatalogDefaultsAndIgnoreUnknownIds() {
         val parameters = ModelParameterValues(
-            fields = WiroModelCatalog.gptRealtimeMini.firstPassFields,
+            fields = WiroModelCatalog.gptRealtime21Mini.firstPassFields,
             overrides = mapOf(
                 "voice" to "cedar",
                 "system_instructions" to "You answer support questions.",

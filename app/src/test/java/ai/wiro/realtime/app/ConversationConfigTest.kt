@@ -12,7 +12,7 @@ class ConversationConfigTest {
             overrides = mapOf(
                 "voice" to "cedar",
                 "system_instructions" to "ignored",
-                "transcription_model" to "whisper-1",
+                "transcription_model" to "gpt-realtime-whisper",
             ),
         )
         val snapshot = parameters.requestSnapshot()
@@ -25,7 +25,7 @@ class ConversationConfigTest {
             snapshot["voice"],
         )
         assertEquals(
-            ModelRequestValue.Text("whisper-1"),
+            ModelRequestValue.Text("gpt-realtime-whisper"),
             snapshot["transcription_model"],
         )
     }
